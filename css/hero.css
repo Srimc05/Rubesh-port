@@ -1,0 +1,358 @@
+/* ==========================================================
+   HERO SECTION — PREMIUM PORTFOLIO UI
+========================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at top right,
+      rgba(212, 175, 55, 0.08),
+      transparent 35%),
+    radial-gradient(circle at bottom left,
+      rgba(212, 175, 55, 0.04),
+      transparent 40%),
+    #000;
+  overflow: hidden;
+  padding: 120px 8%;
+}
+
+.hero__ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  z-index: 0;
+}
+
+/* Main container */
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ==========================================================
+   LEFT SIDE
+========================================================== */
+
+.hero__left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Eyebrow */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.hero__eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4af37;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+}
+
+.hero__eyebrow .label {
+  color: #d4af37;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Headline */
+.hero__headline {
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  font-family: 'poppins';
+}
+
+.hero__headline .name {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: 'Poppins', sans-serif;
+  font-style: normal; /* removes default italic from <em> */
+  background: linear-gradient(90deg, #ffffff, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Bio */
+.hero__bio {
+  max-width: 620px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Buttons */
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* Socials */
+.hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.hero__social-link {
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.03);
+}
+
+.hero__social-link:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  color: #d4af37;
+  transform: translateY(-2px);
+}
+
+/* Stats */
+.hero__stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.stat-num span {
+  color: #d4af37;
+}
+
+.stat-label {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+.hero__stat-divider {
+  display: none;
+}
+
+/* ==========================================================
+   RIGHT SIDE
+========================================================== */
+
+.hero__right {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__photo-wrap {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+}
+
+/* Glowing border */
+.hero__photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 32px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.25),
+    transparent 70%
+  );
+  z-index: 0;
+  filter: blur(25px);
+}
+
+/* Glass card */
+.hero__photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.01)
+  );
+  z-index: 1;
+}
+
+.hero__photo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 32px;
+  display: block;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+/* Experience badge */
+.hero__badge {
+  position: absolute;
+  bottom: 24px;
+  left: -30px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, #d4af37, #f5d76e);
+  color: #000;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.badge-number {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.badge-text {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 992px) {
+  .hero {
+    padding: 100px 6%;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    text-align: center;
+  }
+
+  .hero__right {
+    order: -1;
+  }
+
+  .hero__left {
+    align-items: center;
+  }
+
+  .hero__bio {
+    text-align: center;
+  }
+
+  .hero__stats {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .hero__photo-wrap {
+    width: min(360px, 85vw);
+  }
+
+  .hero__badge {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 90px 5%;
+  }
+
+  .hero__headline {
+    font-size: 3rem;
+  }
+
+  .hero__bio {
+    font-size: 0.95rem;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__socials {
+    justify-content: center;
+  }
+
+  .hero__social-link {
+    font-size: 0.75rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .stat-num {
+    font-size: 1.6rem;
+  }
+
+  .hero__badge {
+    position: static;
+    transform: none;
+    margin-top: 1rem;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
